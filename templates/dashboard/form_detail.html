@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}فورم {{ s.name }}{% endblock %}
+{% block h1 %}إجابات الفورم{% endblock %}
+{% block topright %}<a class="btn sm" href="{% url 'dashboard_forms' %}">← الفورمات</a>{% endblock %}
+{% block content %}
+<section class="card"><h2>{{ s.name|default:"بدون اسم" }}</h2>
+  <p class="muted">اتبعت {{ s.created_at|date:"d/m/Y H:i" }}{% if s.email %} · <span dir="ltr">{{ s.email }}</span>{% endif %}</p>
+  <dl class="kv answers">{% for k, v in answers %}<dt>{{ k }}</dt><dd>{{ v|default:"—" }}</dd>{% endfor %}</dl>
+</section>
+{% endblock %}

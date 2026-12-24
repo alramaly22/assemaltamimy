@@ -1,0 +1,41 @@
+(function(){var D=window.I18N_DICT=window.I18N_DICT||{ar:{},en:{}};
+Object.assign(D.ar,{
+ "pk.price.EGP": "EGP {p}",
+ "pk.price.SAR": "SAR {p}",
+ "pk.best": "الأكثر مبيعًا",
+ "pk.prem": "Premium",
+ "pk.save": "وفر {p}",
+ "pr.title": "تأكيد الدفع | الكابتن عاصم التميمي",
+ "pr.checking": "بنتأكد من عملية الدفع…",
+ "pr.checking.sub": "متقفلش الصفحة، ثواني وهتتحول للفورم.",
+ "pr.paid": "تم الدفع بنجاح ✅",
+ "pr.paid.sub": "جاري تحويلك للفورم…",
+ "pr.failed": "عملية الدفع ماتمتش",
+ "pr.failed.sub": "لو اتخصم منك مبلغ، تواصل معانا على واتساب وهنراجعه فورًا.",
+ "pr.cancelled": "عملية الدفع اتلغت أو انتهت",
+ "pr.slow": "لسه مستنيين تأكيد الدفع",
+ "pr.slow.sub": "لو دفعت، هيتأكد تلقائيًا. ممكن تحاول تاني بعد دقيقة.",
+ "pr.retry": "تأكد تاني",
+ "pr.back": "رجوع للباقات",
+ "pr.unknown": "طلب غير موجود"
+});
+Object.assign(D.en,{
+ "pk.price.EGP": "EGP {p}",
+ "pk.price.SAR": "SAR {p}",
+ "pk.best": "Best seller",
+ "pk.prem": "Premium",
+ "pk.save": "Save {p}",
+ "pr.title": "Payment confirmation | Captain Assem Altamimy",
+ "pr.checking": "Confirming your payment…",
+ "pr.checking.sub": "Please keep this page open, it only takes a moment.",
+ "pr.paid": "Payment successful ✅",
+ "pr.paid.sub": "Taking you to the form…",
+ "pr.failed": "The payment did not go through",
+ "pr.failed.sub": "If you were charged, contact us on WhatsApp and we'll sort it out right away.",
+ "pr.cancelled": "The payment was cancelled or expired",
+ "pr.slow": "Still waiting for payment confirmation",
+ "pr.slow.sub": "If you paid, it will be confirmed automatically. You can check again in a minute.",
+ "pr.retry": "Check again",
+ "pr.back": "Back to packages",
+ "pr.unknown": "Order not found"
+});})();
