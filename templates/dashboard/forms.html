@@ -1,0 +1,25 @@
+{% extends "dashboard/base.html" %}
+{% block title %}الفورمات{% endblock %}
+{% block h1 %}الفورمات (العملاء اللي دفعوا وملوا بياناتهم){% endblock %}
+{% block topright %}<a class="btn sm" href="?{% if q %}q={{ q|urlencode }}&{% endif %}export=csv">تصدير CSV</a>{% endblock %}
+{% block content %}
+<form class="filters card" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="ابحث بالاسم / الإيميل / الباقة">
+  <button class="btn" type="submit">بحث</button>
+</form>
+<section class="card">
+  <div class="tbl"><table>
+    <thead><tr><th>العميل</th><th>الباقة (من الفورم)</th><th>التاريخ</th></tr></thead>
+    <tbody>{% for r in rows %}{% with s=r.s %}<tr onclick="location='{% url 'dashboard_form' s.pk %}'">
+      <td><b>{{ s.name|default:"—" }}</b><br><small class="muted" dir="ltr">{{ s.email }}</small></td>
+      <td>{{ s.package_label|default:"—" }}</td>
+      <td>{{ s.created_at|date:"d/m/Y H:i" }}</td></tr>{% endwith %}
+    {% empty %}<tr><td colspan="3" class="muted c">لسه مفيش فورمات اتبعتت.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if page.paginator.num_pages > 1 %}<div class="pager">
+    {% if page.has_previous %}<a class="btn sm" href="?{% if q %}q={{ q|urlencode }}&{% endif %}page={{ page.previous_page_number }}">السابق</a>{% endif %}
+    <span class="muted">صفحة {{ page.number }} من {{ page.paginator.num_pages }} · {{ page.paginator.count }} فورم</span>
+    {% if page.has_next %}<a class="btn sm" href="?{% if q %}q={{ q|urlencode }}&{% endif %}page={{ page.next_page_number }}">التالي</a>{% endif %}
+  </div>{% endif %}
+</section>
+{% endblock %}
